@@ -1,9 +1,14 @@
-﻿using Swashbuckle.AspNetCore.SwaggerUI;
+﻿using SkyRoute.Application.Flights;
+using SkyRoute.Infrastructure;
+using Swashbuckle.AspNetCore.SwaggerUI;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<FlightSearchService>();
+builder.Services.AddInfrastructure();
 
 builder.Services.AddCors(options =>
 {
@@ -26,7 +31,9 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+    app.UseHttpsRedirection();
+
 app.UseCors();
 app.UseAuthorization();
 app.MapControllers();
