@@ -1,0 +1,35 @@
+# .NET
+bin/
+obj/
+.vs/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+artifacts/
+*.nupkg
+*.snupkg
+
+# Node / Angular
+node_modules/
+dist/
+tmp/
+out-tsc/
+.angular/
+.sass-cache/
+coverage/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDEs and OS
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+!.env.example
