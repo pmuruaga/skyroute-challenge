@@ -1,0 +1,104 @@
+.search-card {
+  background: #fffefb;
+  border: 1px solid #e3dccf;
+  border-radius: 1rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  box-shadow: 0 1px 0 rgb(20 40 31 / 4%);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin: 0.35rem 0 1.1rem;
+  color: #5c6570;
+}
+
+.banner,
+.field-error {
+  margin: 0.35rem 0 0;
+  color: #9f2d2d;
+  font-size: 0.875rem;
+}
+
+.banner {
+  margin-bottom: 0.75rem;
+}
+
+.route,
+.details {
+  display: grid;
+  gap: 0.9rem 1rem;
+}
+
+.route {
+  grid-template-columns: 1fr 1fr;
+}
+
+.details {
+  grid-template-columns: 1.4fr 0.8fr 1fr auto;
+  align-items: end;
+  margin-top: 0.9rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #3d4a43;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid #cfc6b6;
+  background: #fff;
+  color: inherit;
+  border-radius: 0.6rem;
+  padding: 0.65rem 0.75rem;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #0f6e56;
+  outline-offset: 1px;
+  border-color: #0f6e56;
+}
+
+button {
+  height: 2.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  padding: 0 1.25rem;
+  background: #0f6e56;
+  color: #f7f3ea;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #0c5946;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 800px) {
+  .route,
+  .details {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,82 @@
+<section class="search-card">
+  <h2>Search flights</h2>
+  <p class="lede">One-way fares. Times are shown in each airport's local time.</p>
+
+  @if (airportsError(); as message) {
+    <p class="banner" role="alert">{{ message }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="route">
+      <div class="field">
+        <label for="origin">Origin</label>
+        <select id="origin" formControlName="origin">
+          <option value="">Select origin</option>
+          @for (airport of airports(); track airport.code) {
+            <option [value]="airport.code">{{ airportLabel(airport) }}</option>
+          }
+        </select>
+        @if (showError('origin')) {
+          <p class="field-error">Select an origin.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="destination">Destination</label>
+        <select id="destination" formControlName="destination">
+          <option value="">Select destination</option>
+          @for (airport of airports(); track airport.code) {
+            <option [value]="airport.code">{{ airportLabel(airport) }}</option>
+          }
+        </select>
+        @if (showError('destination')) {
+          <p class="field-error">Select a destination.</p>
+        }
+      </div>
+    </div>
+
+    @if (showSameAirport()) {
+      <p class="field-error">Origin and destination must be different.</p>
+    }
+
+    <div class="details">
+      <div class="field">
+        <label for="departureDate">Departure date</label>
+        <input id="departureDate" type="date" formControlName="departureDate" [min]="today" />
+        @if (showError('departureDate')) {
+          @if (form.controls.departureDate.hasError('required')) {
+            <p class="field-error">Choose a departure date.</p>
+          } @else if (form.controls.departureDate.hasError('pastDate')) {
+            <p class="field-error">Departure date cannot be in the past.</p>
+          }
+        }
+      </div>
+
+      <div class="field">
+        <label for="passengers">Passengers</label>
+        <select id="passengers" formControlName="passengers">
+          @for (count of passengerCounts; track count) {
+            <option [ngValue]="count">{{ count }}</option>
+          }
+        </select>
+        @if (showError('passengers')) {
+          <p class="field-error">Select the number of passengers.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="cabin">Cabin</label>
+        <select id="cabin" formControlName="cabin">
+          @for (cabin of cabins; track cabin.value) {
+            <option [ngValue]="cabin.value">{{ cabin.label }}</option>
+          }
+        </select>
+        @if (showError('cabin')) {
+          <p class="field-error">Select a cabin.</p>
+        }
+      </div>
+
+      <button type="submit" [disabled]="loading()">Search</button>
+    </div>
+  </form>
+</section>

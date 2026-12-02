@@ -1,0 +1,202 @@
+.results {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.status,
+.empty,
+.hint,
+.error,
+.warning {
+  margin: 0;
+  background: #fffefb;
+  border: 1px solid #e3dccf;
+  border-radius: 0.9rem;
+  padding: 1rem 1.1rem;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #3d4a43;
+}
+
+.status p,
+.empty,
+.hint {
+  color: #3d4a43;
+}
+
+.error {
+  color: #9f2d2d;
+  background: #fdf4f2;
+  border-color: #f0d0c8;
+}
+
+.warning {
+  color: #6d4e12;
+  background: #fbf6ea;
+  border-color: #ead9b0;
+}
+
+.spinner {
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid #d9d3c7;
+  border-top-color: #0f6e56;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.toolbar label {
+  font-size: 0.875rem;
+  color: #3d4a43;
+}
+
+.toolbar select {
+  border: 1px solid #cfc6b6;
+  background: #fff;
+  color: inherit;
+  border-radius: 0.6rem;
+  padding: 0.45rem 0.7rem;
+}
+
+.flights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.flight {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  background: #fffefb;
+  border: 1px solid #e3dccf;
+  border-radius: 0.9rem;
+  padding: 1rem 1.1rem;
+}
+
+.flight-id,
+.time,
+.code,
+.city,
+.cabin,
+.price-total,
+.price-each,
+.duration span {
+  margin: 0;
+}
+
+.flight-id {
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: #0f6e56;
+}
+
+.schedule {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) auto minmax(6rem, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.55rem;
+}
+
+.time {
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.time sup {
+  margin-left: 0.15rem;
+  font-size: 0.75rem;
+  color: #9f2d2d;
+}
+
+.code {
+  font-weight: 650;
+}
+
+.city,
+.cabin,
+.price-each {
+  color: #5c6570;
+  font-size: 0.875rem;
+}
+
+.cabin {
+  margin-top: 0.45rem;
+}
+
+.duration {
+  min-width: 5.5rem;
+  text-align: center;
+  color: #5c6570;
+  font-size: 0.85rem;
+}
+
+.duration span {
+  display: inline-block;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #cfc6b6;
+}
+
+.flight-buy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 11rem;
+}
+
+.price-total {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  margin-top: 0.55rem;
+  border: 0;
+  border-radius: 0.6rem;
+  padding: 0.55rem 1rem;
+  background: #14281f;
+  color: #f7f3ea;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0f6e56;
+}
+
+@media (max-width: 700px) {
+  .flight,
+  .schedule {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-buy,
+  .duration {
+    align-items: flex-start;
+    text-align: left;
+  }
+}

@@ -1,0 +1,2 @@
+<app-search-form [seed]="seed()" [loading]="store.loading()" (searched)="onSearch($event)" />
+<app-results-list [active]="hasSearch()" />
