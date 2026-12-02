@@ -51,3 +51,34 @@ export interface FlightSearchResponse {
   offersExpireAt: string;
   warnings: ProviderWarning[];
 }
+
+export interface CreateBookingRequest {
+  offerId: string;
+  passenger: {
+    fullName: string;
+    email: string;
+    documentNumber: string;
+  };
+}
+
+export interface Booking {
+  reference: string;
+  status: 'Confirmed';
+  createdAt: string;
+  flight: {
+    provider: string;
+    flightNumber: string;
+    origin: { code: string; city: string };
+    destination: { code: string; city: string };
+    departureTime: string;
+    arrivalTime: string;
+    cabin: CabinClass;
+  };
+  passenger: {
+    fullName: string;
+    email: string;
+    documentType: DocumentType;
+    documentNumber: string;
+  };
+  price: Price;
+}

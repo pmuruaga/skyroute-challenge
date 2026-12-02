@@ -1,0 +1,70 @@
+@if (loading()) {
+  <section class="card loading" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <p>Loading booking…</p>
+  </section>
+} @else if (notFound()) {
+  <section class="card missing" role="alert">
+    <h2>Booking not found</h2>
+    <button type="button" (click)="newSearch()">New search</button>
+  </section>
+} @else if (error(); as message) {
+  <section class="card missing" role="alert">
+    <h2>{{ message }}</h2>
+    <button type="button" (click)="newSearch()">New search</button>
+  </section>
+} @else if (booking(); as booking) {
+  <section class="card">
+    <p class="eyebrow">Booking reference</p>
+    <p class="reference">{{ booking.reference }}</p>
+    <p class="state">{{ booking.status }}</p>
+  </section>
+
+  <section class="card">
+    <h2>
+      {{ booking.flight.origin.city }} ({{ booking.flight.origin.code }}) →
+      {{ booking.flight.destination.city }} ({{ booking.flight.destination.code }})
+    </h2>
+    <p class="flight-id">{{ booking.flight.provider }} · {{ booking.flight.flightNumber }}</p>
+    <div class="schedule">
+      <div>
+        <p class="time">{{ booking.flight.departureTime | localTime }}</p>
+        <p class="code">{{ booking.flight.origin.code }}</p>
+        <p class="city">{{ booking.flight.origin.city }}</p>
+      </div>
+      <div class="duration">
+        <span>{{ durationMinutes(booking) | duration }}</span>
+      </div>
+      <div>
+        <p class="time">
+          {{ booking.flight.arrivalTime | localTime }}
+          @if (dayOffset(booking) > 0) {
+            <sup>+{{ dayOffset(booking) }}</sup>
+          }
+        </p>
+        <p class="code">{{ booking.flight.destination.code }}</p>
+        <p class="city">{{ booking.flight.destination.city }}</p>
+      </div>
+    </div>
+    <p class="cabin">{{ cabinLabel(booking.flight.cabin) }}</p>
+  </section>
+
+  <section class="card">
+    <h2>Passenger</h2>
+    <p class="name">{{ booking.passenger.fullName }}</p>
+    <p class="muted">{{ booking.passenger.email }}</p>
+    <p class="doc">
+      <span>{{ documentLabel(booking.passenger.documentType) }}</span>
+      {{ booking.passenger.documentNumber }}
+    </p>
+  </section>
+
+  <section class="card">
+    <p class="breakdown">
+      {{ money(booking.price.perPassenger) }} per person × {{ booking.price.passengers }}
+      {{ passengerLabel(booking.price.passengers) }} =
+      <strong>{{ money(booking.price.total) }} total</strong>
+    </p>
+    <button type="button" (click)="newSearch()">New search</button>
+  </section>
+}
