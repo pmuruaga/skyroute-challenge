@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using SkyRoute.Api.Middleware;
+using SkyRoute.Application.Bookings;
 using SkyRoute.Application.Flights;
 using SkyRoute.Application.Validation;
 using SkyRoute.Infrastructure;
@@ -21,7 +22,10 @@ builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<FlightSearchService>();
+builder.Services.AddScoped<BookingService>();
 builder.Services.AddScoped<SearchFlightsRequestValidator>();
+builder.Services.AddScoped<CreateBookingRequestValidator>();
+builder.Services.AddScoped<DocumentNumberValidator>();
 builder.Services.AddInfrastructure();
 
 builder.Services.AddCors(options =>
