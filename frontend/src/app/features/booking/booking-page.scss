@@ -1,0 +1,201 @@
+:host {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.back {
+  justify-self: start;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0f6e56;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.card {
+  background: #fffefb;
+  border: 1px solid #e3dccf;
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+h2,
+.time,
+.code,
+.city,
+.cabin,
+.flight-id,
+.breakdown,
+.hold,
+.lede,
+.hint,
+.field-error,
+.banner,
+.notice p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.flight-id {
+  margin-top: 0.35rem;
+  color: #0f6e56;
+  font-weight: 650;
+}
+
+.schedule {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) auto minmax(6rem, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.85rem;
+}
+
+.time {
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.time sup {
+  margin-left: 0.15rem;
+  font-size: 0.75rem;
+  color: #9f2d2d;
+}
+
+.code {
+  font-weight: 650;
+}
+
+.city,
+.cabin,
+.hold,
+.lede,
+.hint {
+  color: #5c6570;
+}
+
+.cabin,
+.hold,
+.lede {
+  margin-top: 0.45rem;
+}
+
+.duration {
+  min-width: 5.5rem;
+  text-align: center;
+  color: #5c6570;
+  font-size: 0.85rem;
+}
+
+.duration span {
+  display: inline-block;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #cfc6b6;
+}
+
+.breakdown {
+  font-size: 1.05rem;
+}
+
+.breakdown strong {
+  font-size: 1.2rem;
+}
+
+form {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #3d4a43;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #cfc6b6;
+  background: #fff;
+  color: inherit;
+  border-radius: 0.6rem;
+  padding: 0.65rem 0.75rem;
+}
+
+input:focus {
+  outline: 2px solid #0f6e56;
+  outline-offset: 1px;
+  border-color: #0f6e56;
+}
+
+.field-error,
+.banner,
+.notice p {
+  color: #9f2d2d;
+  font-size: 0.875rem;
+}
+
+.hint {
+  font-size: 0.8rem;
+}
+
+button {
+  justify-self: start;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  padding: 0 1.25rem;
+  background: #0f6e56;
+  color: #f7f3ea;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #0c5946;
+}
+
+button.back:hover {
+  background: transparent;
+  color: #0c5946;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #fdf4f2;
+  border-color: #f0d0c8;
+}
+
+@media (max-width: 700px) {
+  .schedule {
+    grid-template-columns: 1fr;
+  }
+
+  .duration {
+    text-align: left;
+  }
+}
