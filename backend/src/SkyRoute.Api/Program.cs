@@ -1,13 +1,27 @@
-﻿using SkyRoute.Application.Flights;
+﻿using System.Text.Json.Serialization;
+using SkyRoute.Api.Middleware;
+using SkyRoute.Application.Flights;
+using SkyRoute.Application.Validation;
 using SkyRoute.Infrastructure;
 using Swashbuckle.AspNetCore.SwaggerUI;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
+});
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<FlightSearchService>();
+builder.Services.AddScoped<SearchFlightsRequestValidator>();
 builder.Services.AddInfrastructure();
 
 builder.Services.AddCors(options =>
@@ -35,6 +49,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 
 app.UseCors();
+app.UseExceptionHandler();
 app.UseAuthorization();
 app.MapControllers();
 
