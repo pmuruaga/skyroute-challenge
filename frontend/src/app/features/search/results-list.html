@@ -1,0 +1,67 @@
+<section class="results" aria-live="polite">
+  @if (!active()) {
+    <p class="hint">Choose a route to see available flights.</p>
+  } @else if (store.loading()) {
+    <div class="status" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>Searching flights…</p>
+    </div>
+  } @else if (store.error(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  } @else if (store.response(); as response) {
+    @for (warning of response.warnings; track $index) {
+      <p class="warning" role="status">
+        {{ warning.provider }} is not available right now; showing other airlines.
+      </p>
+    }
+
+    @if (response.results.length === 0) {
+      <p class="empty">No flights found for this search. Try another date or route.</p>
+    } @else {
+      <div class="toolbar">
+        <label for="sortBy">Sort by</label>
+        <select id="sortBy" [value]="store.sortBy()" (change)="onSort($event)">
+          @for (option of sortOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </div>
+
+      <ul class="flights">
+        @for (offer of store.sortedResults(); track offer.offerId) {
+          <li class="flight">
+            <div class="flight-main">
+              <p class="flight-id">{{ offer.provider }} · {{ offer.flightNumber }}</p>
+              <div class="schedule">
+                <div>
+                  <p class="time">{{ offer.departureTime | localTime }}</p>
+                  <p class="code">{{ offer.origin.code }}</p>
+                  <p class="city">{{ offer.origin.city }}</p>
+                </div>
+                <div class="duration">
+                  <span>{{ offer.durationMinutes | duration }}</span>
+                </div>
+                <div>
+                  <p class="time">
+                    {{ offer.arrivalTime | localTime }}
+                    @if (dayOffset(offer) > 0) {
+                      <sup>+{{ dayOffset(offer) }}</sup>
+                    }
+                  </p>
+                  <p class="code">{{ offer.destination.code }}</p>
+                  <p class="city">{{ offer.destination.city }}</p>
+                </div>
+              </div>
+              <p class="cabin">{{ cabinLabel(offer.cabin) }}</p>
+            </div>
+            <div class="flight-buy">
+              <p class="price-total">{{ money(offer.price.total) }} total</p>
+              <p class="price-each">{{ money(offer.price.perPassenger) }} per person</p>
+              <button type="button" (click)="select(offer)">Select</button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  }
+</section>
